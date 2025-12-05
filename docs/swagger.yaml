@@ -1,0 +1,151 @@
+basePath: /
+definitions:
+  internal_handler.TokenRequest:
+    properties:
+      dept:
+        type: string
+      name:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+      user_id:
+        type: string
+    type: object
+  ue-digital-twin_internal_response.Body:
+    properties:
+      code:
+        type: integer
+      data: {}
+      detail: {}
+      msg:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: 企业级、高并发 Gin 脚手架 API
+  title: UE Digital Twin API
+  version: "1.0"
+paths:
+  /api/v1/ping:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+      summary: Ping
+      tags:
+      - Public
+  /api/v1/secure/items/{id}:
+    put:
+      parameters:
+      - description: 条目ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+      security:
+      - BearerAuth: []
+      summary: 更新条目
+      tags:
+      - Secure
+  /api/v1/secure/profile:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+      security:
+      - BearerAuth: []
+      summary: 查看个人信息
+      tags:
+      - Secure
+  /api/v1/secure/report:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+      security:
+      - BearerAuth: []
+      summary: 查看报表
+      tags:
+      - Secure
+  /api/v1/token:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 签发请求
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.TokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+      summary: 签发令牌
+      tags:
+      - Public
+  /api/v1/ws:
+    get:
+      produces:
+      - application/json
+      responses:
+        "101":
+          description: Switching Protocols
+          schema:
+            type: string
+      summary: WebSocket 握手
+      tags:
+      - Public
+  /healthz:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ue-digital-twin_internal_response.Body'
+      summary: 健康检查
+      tags:
+      - System
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
