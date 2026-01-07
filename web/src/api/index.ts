@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// API Base URL (Assuming backend is on port 2614)
-const API_URL = 'http://localhost:2614/v1';
+// API Base URL
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:2614/v1';
 
 export interface User {
     id?: number;
