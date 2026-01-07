@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ue_server_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ue_server
+      MYSQL_USER: ue_server
+      MYSQL_PASSWORD: ue_server
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - 1606:3306
+    volumes:
+      - ./mysql:/var/lib/mysql
+      - ./sql/ue-server.sql:/docker-entrypoint-initdb.d/ue-server.sql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+  redis:
+    image: redis:7.4
+    container_name: ue_server_redis
+    environment:
+      REDIS_PASSWORD: "redis_ue_server_redis"
+    ports:
+      - 1679:6379
+    volumes:
+      - ./redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "redis_ue_server_redis", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

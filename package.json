@@ -1,0 +1,13 @@
+{
+  "name": "ue-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ue server config",
+  "scripts": {
+    "dev" : "pnpm --filter web dev",
+    "build": "pnpm -r build"
+  },
+  "workspaces": [
+    "web"
+  ]
+}

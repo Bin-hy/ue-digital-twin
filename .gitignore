@@ -1,0 +1,5 @@
+mysql/*
+redis/*
+
+web/public/*
+node_modules
