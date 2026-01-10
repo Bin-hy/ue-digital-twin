@@ -1,5 +1,5 @@
 mysql/*
 redis/*
 
-web/public/*
+# web/public/*
 node_modules
